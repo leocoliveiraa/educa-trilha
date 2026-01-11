@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EducaTrilha - Pratique e Aprenda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+      <div class="navbar-logo" onclick="goHome()">EducaTrilha</div>
+      <div class="navbar-actions">
+        <div class="user-badge" id="userBadge" style="display: none"></div>
+        <button
+          class="theme-toggle"
+          onclick="toggleTheme()"
+          aria-label="Alternar tema"
+        >
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+      <!-- Home Screen -->
+      <div id="homeScreen" class="screen">
+        <header class="home-header">
+          <h1 class="home-title">
+            Sua jornada pelo <br />
+            <span class="highlight">conhecimento</span> começa aqui.
+          </h1>
+          <p class="home-subtitle">
+            Pratique exercícios de forma simples, gratuita e divertida. Escolha
+            uma matéria e mostre o que você sabe!
+          </p>
+        </header>
+
+        <section class="subjects-grid" id="subjectsGrid"></section>
+
+        <div class="info-box">
+          <h4>Por que praticar?</h4>
+          <p>
+            Exercitar o cérebro ajuda a fixar o conteúdo das aulas e prepara
+            você para novos desafios. O EducaTrilha foi criado para ser seu
+            aliado nos estudos, sem pressões de provas tradicionais.
+          </p>
+        </div>
+      </div>
+
+      <!-- Quiz Screen -->
+      <div id="quizScreen" class="screen" style="display: none">
+        <div class="quiz-header">
+          <button class="back-btn" onclick="goHome()">← Sair</button>
+          <div class="subject-label" id="subjectLabel"></div>
+          <div class="question-counter" id="questionCounter">1/10</div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="quiz-card">
+          <h2 class="question-text" id="questionText"></h2>
+          <div class="options-container" id="optionsContainer"></div>
+        </div>
+        <div class="feedback" id="feedback" style="display: none"></div>
+      </div>
+
+      <!-- Result Screen -->
+      <div id="resultScreen" class="screen" style="display: none">
+        <div class="result-emoji-container">
+          <div class="result-emoji" id="resultEmoji">🏆</div>
+          <div class="result-percentage" id="resultPercentage">100%</div>
+        </div>
+        <div class="result-content">
+          <h2 class="result-title" id="resultTitle">Exercício Concluído!</h2>
+          <p class="result-score" id="resultScore">
+            Você acertou <span class="score-highlight">0</span> de 10 questões.
+          </p>
+          <p class="result-message" id="resultMessage"></p>
+        </div>
+        <div class="result-buttons">
+          <button class="btn btn-secondary" onclick="retryQuiz()">
+            Tentar de Novo
+          </button>
+          <button class="btn btn-primary" onclick="goHome()">
+            Voltar ao Início
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay" style="display: none">
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-emoji">👋</span>
+          <h2>Bem-vindo(a)!</h2>
+          <p>Você completou seu primeiro desafio! Como devemos te chamar?</p>
+        </div>
+        <form id="userForm" onsubmit="saveUser(event)">
+          <div class="form-group">
+            <label>Seu primeiro nome:</label>
+            <input type="text" id="userName" placeholder="Ex: Maria" required />
+          </div>
+          <div class="form-group">
+            <label>Qual o seu ano escolar?</label>
+            <select id="userGrade" required>
+              <option value="">Selecione...</option>
+              <option value="6º ano">6º ano do Fundamental</option>
+              <option value="7º ano">7º ano do Fundamental</option>
+              <option value="8º ano">8º ano do Fundamental</option>
+              <option value="9º ano">9º ano do Fundamental</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            Salvar e Continuar
+          </button>
+        </form>
+        <p class="modal-footer">
+          Suas informações ficam salvas apenas neste navegador.
+        </p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Projeto Extensionista • 2026</p>
+      <p class="footer-bold">Análise e Desenvolvimento de Sistemas</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
